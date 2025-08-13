@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE Fundamentals Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #12175f;
+            --background-color: #aec9f1;
+            --card-background: #b5b7b4;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 700px;
+            background-color: var(--card-background);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            background-color: #fafafa;
+        }
+
+        .question p {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+        }
+
+        .option-item label {
+            display: block;
+            background-color: #f0f0f0;
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .option-item label:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .option-item input[type="radio"] {
+            display: none;
+        }
+        
+        .option-item input[type="radio"]:checked + label {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            background-color: #f0f0f0;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text-color);
+            display: none; /* Initially hidden */
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>CSE Fundamentals Quiz</h1>
+
+        <div class="question" id="q1">
+            <p>1. What is the time complexity of searching for an element in a balanced binary search tree?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q1_a" name="q1" value="a" />
+                    <label for="q1_a">O(1)</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q1_b" name="q1" value="b" />
+                    <label for="q1_b">O(log n)</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q1_c" name="q1" value="c" />
+                    <label for="q1_c">O(n)</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q1_d" name="q1" value="d" />
+                    <label for="q1_d">O(n log n)</label>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="question" id="q2">
+            <p>2. Which of the following is an example of a pre-emptive scheduling algorithm?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q2_a" name="q2" value="a" />
+                    <label for="q2_a">First-Come, First-Served (FCFS)</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q2_b" name="q2" value="b" />
+                    <label for="q2_b">Shortest Job Next (SJN)</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q2_c" name="q2" value="c" />
+                    <label for="q2_c">Round Robin</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q2_d" name="q2" value="d" />
+                    <label for="q2_d">Priority Scheduling (Non-pre-emptive)</label>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="question" id="q3">
+            <p>3. What is the primary function of a firewall in a network?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q3_a" name="q3" value="a" />
+                    <label for="q3_a">To increase the network speed</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q3_b" name="q3" value="b" />
+                    <label for="q3_b">To encrypt data transmitted over the network</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q3_c" name="q3" value="c" />
+                    <label for="q3_c">To filter incoming and outgoing network traffic based on a set of rules</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q3_d" name="q3" value="d" />
+                    <label for="q3_d">To assign IP addresses to devices on a network</label>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="question" id="q4">
+            <p>4. Which data structure uses LIFO (Last-In, First-Out) principle?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q4_a" name="q4" value="a" />
+                    <label for="q4_a">Queue</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q4_b" name="q4" value="b" />
+                    <label for="q4_b">Linked List</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q4_c" name="q4" value="c" />
+                    <label for="q4_c">Stack</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q4_d" name="q4" value="d" />
+                    <label for="q4_d">Tree</label>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="question" id="q5">
+            <p>5. In object-oriented programming, what is polymorphism?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q5_a" name="q5" value="a" />
+                    <label for="q5_a">The ability to create new classes from existing classes</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q5_b" name="q5" value="b" />
+                    <label for="q5_b">The bundling of data and methods that operate on the data into a single unit</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q5_c" name="q5" value="c" />
+                    <label for="q5_c">The ability of an object to take on many forms</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q5_d" name="q5" value="d" />
+                    <label for="q5_d">The ability to hide the implementation details from the user</label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="question" id="q6">
+            <p>6. What is the purpose of the 'git clone' command?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q6_a" name="q6" value="a" />
+                    <label for="q6_a">To create a new, empty Git repository</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q6_b" name="q6" value="b" />
+                    <label for="q6_b">To switch between different branches in a repository</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q6_c" name="q6" value="c" />
+                    <label for="q6_c">To create a local copy of a remote repository</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q6_d" name="q6" value="d" />
+                    <label for="q6_d">To upload local changes to a remote repository</label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="question" id="q7">
+            <p>7. In databases, what does the term 'normalization' refer to?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q7_a" name="q7" value="a" />
+                    <label for="q7_a">The process of securing a database from unauthorized access</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q7_b" name="q7" value="b" />
+                    <label for="q7_b">The process of organizing data to minimize redundancy and improve data integrity</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q7_c" name="q7" value="c" />
+                    <label for="q7_c">The process of combining multiple tables into a single table</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q7_d" name="q7" value="d" />
+                    <label for="q7_d">The process of creating backups of the database</label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="question" id="q8">
+            <p>8. Which layer of the OSI model is responsible for logical addressing and routing?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q8_a" name="q8" value="a" />
+                    <label for="q8_a">Data Link Layer</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q8_b" name="q8" value="b" />
+                    <label for="q8_b">Transport Layer</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q8_c" name="q8" value="c" />
+                    <label for="q8_c">Network Layer</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q8_d" name="q8" value="d" />
+                    <label for="q8_d">Physical Layer</label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="question" id="q9">
+            <p>9. What is the main advantage of using a hash table?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q9_a" name="q9" value="a" />
+                    <label for="q9_a">Ordered storage of data</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q9_b" name="q9" value="b" />
+                    <label for="q9_b">Fast average-case time complexity for search, insertion, and deletion</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q9_c" name="q9" value="c" />
+                    <label for="q9_c">Fixed size with no memory overhead</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q9_d" name="q9" value="d" />
+                    <label for="q9_d">Efficient for range queries</label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="question" id="q10">
+            <p>10. What is the primary role of an operating system kernel?</p>
+            <ul class="options">
+                <li class="option-item">
+                    <input type="radio" id="q10_a" name="q10" value="a" />
+                    <label for="q10_a">To provide a user interface for running applications</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q10_b" name="q10" value="b" />
+                    <label for="q10_b">To manage all the hardware resources and provide services to applications</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q10_c" name="q10" value="c" />
+                    <label for="q10_c">To handle network communication and protocols</label>
+                </li>
+                <li class="option-item">
+                    <input type="radio" id="q10_d" name="q10" value="d" />
+                    <label for="q10_d">To compile source code into machine code</label>
+                </li>
+            </ul>
+        </div>
+        
+        <button class="submit-btn" onclick="showResults()">Submit Answers</button>
+        
+        <div id="results">
+            <p>Quiz completed! Your score is: <span id="score">0</span>/10</p>
+            <button class="reset-btn" onclick="resetQuiz()">Try Again</button>
+        </div>
+    </div>
+    
+    <script>
+        // Note: The JavaScript code below is provided as an example to make the quiz interactive.
+        // It is not part of the HTML/CSS requested but is necessary for functionality.
+        const answers = {
+            q1: 'b', q2: 'c', q3: 'c', q4: 'c', q5: 'c',
+            q6: 'c', q7: 'b', q8: 'c', q9: 'b', q10: 'b'
+        };
+
+        function showResults() {
+            let score = 0;
+            const form = document.querySelector('.quiz-container');
+            
+            for (let i = 1; i <= 10; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = form.querySelector(`input[name="${questionName}"]:checked`);
+                const questionElement = document.getElementById(questionName);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === answers[questionName]) {
+                        score++;
+                        questionElement.style.backgroundColor = '#d4edda'; // Correct color
+                    } else {
+                        questionElement.style.backgroundColor = '#f8d7da'; // Incorrect color
+                        // Highlight correct answer for feedback
+                        const correctOptionId = `${questionName}_${answers[questionName]}`;
+                        document.querySelector(`label[for="${correctOptionId}"]`).style.backgroundColor = '#c3e6cb';
+                    }
+                } else {
+                    // Highlight correct answer for unanswered questions
+                    const correctOptionId = `${questionName}_${answers[questionName]}`;
+                    document.querySelector(`label[for="${correctOptionId}"]`).style.backgroundColor = '#c3e6cb';
+                }
+            }
+            
+            document.getElementById('score').textContent = score;
+            document.getElementById('results').style.display = 'block';
+            document.querySelector('.submit-btn').style.display = 'none';
+        }
+
+        function resetQuiz() {
+            const form = document.querySelector('.quiz-container');
+            const questions = form.querySelectorAll('.question');
+            questions.forEach(q => {
+                q.style.backgroundColor = '#fafafa';
+                const labels = q.querySelectorAll('label');
+                labels.forEach(label => label.style.backgroundColor = '#f0f0f0');
+            });
+            form.reset(); // Reset radio button selections
+            document.getElementById('results').style.display = 'none';
+            document.querySelector('.submit-btn').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
